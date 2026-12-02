@@ -54,6 +54,9 @@ export const hmppsFormatDate = (dateString: string, pattern: string): string => 
 
 export const formatLengths = (lengths: SentenceLength) => {
   if (lengths) {
+    if (lengthIsBlank(lengths)) {
+      return 'Not entered'
+    }
     const allTimeUnits = ['years', 'months', 'weeks', 'days']
     const missingTimeUnits = allTimeUnits.filter(timeUnit => !lengths.periodOrder.includes(timeUnit))
     const recordedLength = lengths.periodOrder.reduce(
@@ -64,6 +67,10 @@ export const formatLengths = (lengths: SentenceLength) => {
     return `${recordedLength}${missingLengths ? ` ${missingLengths}` : ''}`
   }
   return null
+}
+
+const lengthIsBlank = (lengths: SentenceLength): boolean => {
+  return !lengths.days && !lengths.weeks && !lengths.months && !lengths.years
 }
 
 export const formatMergedFromCase = (

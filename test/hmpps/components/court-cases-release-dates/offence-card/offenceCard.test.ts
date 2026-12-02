@@ -545,6 +545,40 @@ describe('Tests for offence card component', () => {
     }
     expect(extractOffenceCard(content)).toStrictEqual(expectedOffenceCard)
   })
+  it('show offence card with blank period length', () => {
+    const offenceCodeConfig: OffenceCardConfig = {
+      offenceCode: 'OFFENCECODE',
+      offenceName: 'An Offence Name',
+      offenceStartDate: '27 06 2024',
+      offenceEndDate: '27 08 2024',
+      outcome: 'Imprisonment',
+      countNumber: '-1',
+      isSentenced: true,
+      sentenceServeType: 'CONCURRENT',
+      periodLengths: [
+        {
+          periodLengthType: 'SENTENCE_LENGTH',
+          description: 'Sentence length',
+          periodOrder: [],
+        },
+      ],
+      consecutiveTo: undefined,
+    }
+    const content = nunjucks.render('index.njk', { offenceCodeConfig })
+    const expectedOffenceCard: ExpectedOffenceCard = {
+      offenceCardCount: 'No count entered',
+      offenceCardHeader: 'OFFENCECODE An Offence Name',
+      offenceSummary: {
+        'Committed on': '27 06 2024 to 27 08 2024',
+        Outcome: 'Imprisonment',
+        'Consecutive or concurrent': 'Concurrent',
+        'Sentence length': 'Not entered',
+      },
+      actions: [],
+      listItems: [],
+    }
+    expect(extractOffenceCard(content)).toStrictEqual(expectedOffenceCard)
+  })
 
   it('only show value when offence code is monetary value offence', () => {
     const offenceCodeConfig: OffenceCardConfig = {
